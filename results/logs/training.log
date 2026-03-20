@@ -1,0 +1,32 @@
+2025-05-25 23:51:07 - main - INFO - Radar Signal Classification
+2025-05-25 23:51:07 - main - INFO - ==================================================
+2025-05-25 23:51:07 - main - INFO - Training Dataset: /Users/felixsuarez/Desktop/RadComOta2.45GHz.hdf5
+2025-05-25 23:51:07 - main - INFO - Testing Dataset: Split from training
+2025-05-25 23:51:07 - main - INFO - Data Percentage: 0.317
+2025-05-25 23:51:07 - main - INFO - Samples Per Class: 25677
+2025-05-25 23:51:07 - main - INFO - Model Type: tf
+2025-05-25 23:51:07 - main - INFO - Epochs: 30
+2025-05-25 23:51:07 - main - INFO - Batch Size: 64
+2025-05-25 23:51:07 - main - INFO - Cross Validation: False
+2025-05-25 23:51:07 - main - INFO - Use Class Weights: True
+2025-05-25 23:51:07 - main - INFO - Use Early Stopping: True
+2025-05-25 23:51:07 - main - INFO - ==================================================
+2025-05-25 23:51:07 - main - INFO - Initializing data loader...
+2025-05-25 23:51:07 - main - INFO - Loading and preprocessing data...
+2025-05-25 23:51:07 - src.data_loader - INFO - Loading data from /Users/felixsuarez/Desktop/RadComOta2.45GHz.hdf5
+2025-05-25 23:51:16 - src.data_loader - INFO - Total keys in the HDF5 file: 567000
+2025-05-26 00:26:16 - src.data_loader - INFO - Class distribution: {np.str_('AM-DSB_AM radio'): np.int64(25677), np.str_('AM-SSB_AM radio'): np.int64(25677), np.str_('ASK_short-range'): np.int64(25677), np.str_('BPSK_SATCOM'): np.int64(25677), np.str_('FMCW_Radar Altimeter'): np.int64(25677), np.str_('PULSED_Air-Ground-MTI'): np.int64(25677), np.str_('PULSED_Airborne-detection'): np.int64(25677), np.str_('PULSED_Airborne-range'): np.int64(25677), np.str_('PULSED_Ground mapping'): np.int64(25677)}
+2025-05-26 00:26:25 - main - INFO - X_train shape: (161765, 1024)
+2025-05-26 00:26:25 - main - INFO - X_val shape: (34664, 1024)
+2025-05-26 00:26:25 - main - INFO - X_test shape: (34664, 1024)
+2025-05-26 00:26:25 - main - INFO - Number of classes: 9
+2025-05-26 00:26:25 - main - INFO - Plotting class distributions...
+2025-05-26 00:26:27 - src.utils - INFO - Train/test distribution comparison plot saved to results/plots/train_test_distribution.png
+2025-05-26 00:26:27 - main - INFO - Initializing model trainer...
+2025-05-26 00:26:27 - main - INFO - Training single model...
+2025-05-26 00:26:27 - src.train - INFO - Class weights: {0: np.float64(0.8571428571428572), 1: np.float64(0.9285714285714287), 2: np.float64(0.7857142857142859), 3: np.float64(1.0), 4: np.float64(0.7142857142857143), 5: np.float64(0.8571428571428572), 6: np.float64(0.8571905477263516), 7: np.float64(0.8571428571428572), 8: np.float64(0.8571428571428572)}
+2025-05-26 00:31:15 - src.train - INFO - Test accuracy: 0.6766
+2025-05-26 00:31:19 - main - INFO - Test accuracy: 0.6766
+2025-05-26 00:31:19 - src.utils - INFO - Metrics saved to results/logs/training_results.json
+2025-05-26 00:31:19 - main - INFO - Analizando confusiones entre señales...
+2025-05-26 00:31:26 - main - INFO - Total execution time: 2418.90 seconds

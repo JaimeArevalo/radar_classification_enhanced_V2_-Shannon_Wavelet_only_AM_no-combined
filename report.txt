@@ -1,0 +1,120 @@
+REPORTE DE IMPLEMENTACIÓN Y RESULTADOS
+Proyecto: Clasificación de Señales de Radar usando Wavelet Transform
+Fecha: 2024
+
+1. MODIFICACIONES IMPLEMENTADAS
+--------------------------------
+1.1 Procesamiento de Señales
+- Implementación de transformada wavelet para análisis de señales
+- Procesamiento de señales de radar en tiempo real
+- Extracción de características mediante coeficientes wavelet
+- Nivel de descomposición: 3
+- Características de salida: 335 (coeficientes wavelet)
+
+1.2 Arquitectura del Modelo
+- Capa de entrada: 335 características
+- Primera capa densa: 128 neuronas
+- Segunda capa densa: 64 neuronas
+- BatchNormalization y Dropout para regularización
+- Total de parámetros: 52,617
+
+2. CONFIGURACIÓN DEL ENTRENAMIENTO
+--------------------------------
+2.1 Parámetros de Datos
+- Dataset: RadComOta2.45GHz.hdf5
+- Muestras por clase: ~3,851
+- División de datos: 70% train, 15% val, 15% test
+
+2.2 Parámetros de Entrenamiento
+- Épocas: 30
+- Batch size: 64
+- Optimizador: Adam
+- Función de pérdida: sparse_categorical_crossentropy
+- Early stopping: activado
+
+3. RESULTADOS
+--------------------------------
+3.1 Rendimiento General
+- Precisión global: 67.66%
+- Pérdida final: 0.9046
+- Métricas promedio:
+  * Precisión macro: 79.03%
+  * Recall macro: 67.66%
+  * F1-score macro: 64.45%
+
+3.2 Rendimiento por Clase
+- AM-DSB_AM radio:
+  * Precisión: 87.50%
+  * Recall: 0.36%
+  * F1-score: 0.72%
+- AM-SSB_AM radio:
+  * Precisión: 30.33%
+  * Recall: 93.09%
+  * F1-score: 45.75%
+- ASK_short-range:
+  * Precisión: 66.80%
+  * Recall: 17.86%
+  * F1-score: 28.19%
+- BPSK_SATCOM:
+  * Precisión: 86.49%
+  * Recall: 88.94%
+  * F1-score: 87.70%
+- FMCW_Radar Altimeter:
+  * Precisión: 89.80%
+  * Recall: 94.18%
+  * F1-score: 91.94%
+- PULSED_Air-Ground-MTI:
+  * Precisión: 76.59%
+  * Recall: 44.09%
+  * F1-score: 55.97%
+- PULSED_Airborne-detection:
+  * Precisión: 97.43%
+  * Recall: 74.90%
+  * F1-score: 84.69%
+- PULSED_Airborne-range:
+  * Precisión: 96.87%
+  * Recall: 98.75%
+  * F1-score: 97.80%
+- PULSED_Ground mapping:
+  * Precisión: 79.45%
+  * Recall: 96.78%
+  * F1-score: 87.26%
+
+4. ANÁLISIS DE CONVERGENCIA
+--------------------------------
+- Época 1: 48.56% accuracy
+- Época 5: 50.10% accuracy
+- Época 10: 54.21% accuracy
+- Época 20: 57.52% accuracy
+- Época 30: 60.30% accuracy
+
+5. CONCLUSIONES
+--------------------------------
+5.1 Efectividad de la Transformada Wavelet
+- La transformada wavelet muestra una capacidad moderada para capturar características discriminativas
+- El rendimiento es aceptable para señales PULSED y FMCW
+- Se observan problemas significativos en la clasificación de señales AM
+
+5.2 Ventajas de la Implementación
+- Arquitectura eficiente con 52,617 parámetros
+- Excelente rendimiento en señales PULSED (F1-score > 97% para Airborne-range)
+- Buen rendimiento en señales FMCW (F1-score > 91%)
+
+5.3 Áreas de Mejora
+- Problemas graves en la clasificación de AM-DSB (recall < 1%)
+- Bajo rendimiento en ASK (F1-score < 30%)
+- Desbalance en el rendimiento entre diferentes tipos de señales
+- Necesidad de mejorar la discriminación de señales AM
+
+6. RECOMENDACIONES FUTURAS
+--------------------------------
+1. Investigar técnicas de balanceo de clases para mejorar el rendimiento en señales AM
+2. Experimentar con diferentes niveles de descomposición wavelet
+3. Implementar técnicas de data augmentation específicas para señales AM y ASK
+4. Explorar arquitecturas más profundas para mejorar la discriminación
+5. Investigar la combinación de características wavelet con otras transformadas
+6. Analizar la relación entre el número de coeficientes y la precisión
+7. Considerar técnicas de ensemble para mejorar la clasificación
+8. Evaluar el impacto de diferentes estrategias de regularización
+9. Investigar técnicas de interpretabilidad para entender mejor las características
+10. Comparar el rendimiento con otras familias de wavelets 
